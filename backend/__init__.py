@@ -1,0 +1,1 @@
+"""GiftGuard AI backend package."""

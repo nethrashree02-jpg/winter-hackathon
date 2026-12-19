@@ -1,0 +1,14 @@
+# GiftGuard AI - Optional dependencies for MySQL / AWS / Flask deployment
+# Note: The default server (backend/server.py) runs with ZERO external pip installs
+# using Python 3.10+ standard library + SQLite3.
+
+# Optional Flask adapter (backend/flask_app.py)
+# flask>=3.0.0
+# flask-cors>=4.0.0
+
+# Optional AWS Bedrock / DynamoDB / Cognito integration
+# boto3>=1.34.0
+
+# Optional MySQL driver
+# pymysql>=1.1.0
+# python-dotenv>=1.0.0

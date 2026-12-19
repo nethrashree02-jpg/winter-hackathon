@@ -1,0 +1,79 @@
+{
+  "service": "Amazon DynamoDB",
+  "architecture_note": "Single-table or domain-separated table definitions for AWS Lambda + API Gateway deployment.",
+  "tables": [
+    {
+      "TableName": "GiftGuardEvents",
+      "BillingMode": "PAY_PER_REQUEST",
+      "KeySchema": [
+        { "AttributeName": "event_id", "KeyType": "HASH" }
+      ],
+      "AttributeDefinitions": [
+        { "AttributeName": "event_id", "AttributeType": "S" },
+        { "AttributeName": "event_code", "AttributeType": "S" },
+        { "AttributeName": "organiser_id", "AttributeType": "S" }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "EventCodeIndex",
+          "KeySchema": [{ "AttributeName": "event_code", "KeyType": "HASH" }],
+          "Projection": { "ProjectionType": "ALL" }
+        },
+        {
+          "IndexName": "OrganiserIndex",
+          "KeySchema": [{ "AttributeName": "organiser_id", "KeyType": "HASH" }],
+          "Projection": { "ProjectionType": "ALL" }
+        }
+      ]
+    },
+    {
+      "TableName": "GiftGuardParticipants",
+      "BillingMode": "PAY_PER_REQUEST",
+      "KeySchema": [
+        { "AttributeName": "event_id", "KeyType": "HASH" },
+        { "AttributeName": "participant_id", "KeyType": "RANGE" }
+      ],
+      "AttributeDefinitions": [
+        { "AttributeName": "event_id", "AttributeType": "S" },
+        { "AttributeName": "participant_id", "AttributeType": "S" },
+        { "AttributeName": "phone", "AttributeType": "S" }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "PhoneLookupIndex",
+          "KeySchema": [
+            { "AttributeName": "event_id", "KeyType": "HASH" },
+            { "AttributeName": "phone", "KeyType": "RANGE" }
+          ],
+          "Projection": { "ProjectionType": "KEYS_ONLY" }
+        }
+      ],
+      "SSESpecification": { "Enabled": true }
+    },
+    {
+      "TableName": "GiftGuardWishes",
+      "BillingMode": "PAY_PER_REQUEST",
+      "KeySchema": [
+        { "AttributeName": "event_id", "KeyType": "HASH" },
+        { "AttributeName": "participant_id", "KeyType": "RANGE" }
+      ],
+      "AttributeDefinitions": [
+        { "AttributeName": "event_id", "AttributeType": "S" },
+        { "AttributeName": "participant_id", "AttributeType": "S" }
+      ]
+    },
+    {
+      "TableName": "GiftGuardAssignments",
+      "BillingMode": "PAY_PER_REQUEST",
+      "KeySchema": [
+        { "AttributeName": "event_id", "KeyType": "HASH" },
+        { "AttributeName": "giver_id", "KeyType": "RANGE" }
+      ],
+      "AttributeDefinitions": [
+        { "AttributeName": "event_id", "AttributeType": "S" },
+        { "AttributeName": "giver_id", "AttributeType": "S" }
+      ],
+      "SSESpecification": { "Enabled": true }
+    }
+  ]
+}

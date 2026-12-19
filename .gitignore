@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets
+.env*
+!.env.example
+
+# Runtime database and uploaded user files
+backend/data/
+
+# Local machine/editor files
+.DS_Store
+.vscode/
+.idea/
